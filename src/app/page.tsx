@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight, Bookmark, ChevronRight, Compass, Search, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ChevronRight, Compass, Search } from "lucide-react";
 
 const categories = [
   { label: "Anime", detail: "Series & films", href: "/anime", code: "01" },
