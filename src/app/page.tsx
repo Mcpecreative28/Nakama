@@ -109,7 +109,7 @@ export default async function HomePage() {
               <>
                 <Image src={spotlight[0].image} alt={`Poster ${spotlight[0].title}`} fill sizes="(max-width: 900px) 100vw, 48vw" unoptimized className="spotlight-image" />
                 <div className="spotlight-image-shade" />
-                <span className="spotlight-image-label">NAKAMA / EDITOR'S PICK</span>
+                <span className="spotlight-image-label">NAKAMA / EDITOR&apos;S PICK</span>
                 <span className="spotlight-image-number">02—04</span>
               </>
             )}
