@@ -60,3 +60,7 @@ See docs/SECURITY.md. The project is being built in phases; the checklist distin
 
 ## License
 Not selected yet.
+
+## Authentication setup
+
+Google and GitHub OAuth configuration, callback URLs, session behavior, and required environment variables are documented in [docs/AUTHENTICATION.md](docs/AUTHENTICATION.md).
