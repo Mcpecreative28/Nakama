@@ -9,7 +9,8 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: false,
     remotePatterns: [
       { protocol: "https", hostname: "s4.anilist.co" },
-      { protocol: "https", hostname: "uploads.mangadex.org" }
+      { protocol: "https", hostname: "uploads.mangadex.org" },
+      { protocol: "https", hostname: "cdn.myanimelist.net" }
     ]
   }
 };
