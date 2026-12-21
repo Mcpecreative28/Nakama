@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { ArrowLeft, Github, Globe, ShieldCheck } from "lucide-react";
 
@@ -25,7 +26,7 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center px-5 py-12">
       <div className="w-full max-w-[420px]">
-        <a href="/" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground">
           <ArrowLeft size={16} /> Kembali ke Nakama
         </a>
 
