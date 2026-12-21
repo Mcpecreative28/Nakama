@@ -28,7 +28,7 @@ export default function LoginPage() {
       <div className="w-full max-w-[420px]">
         <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground">
           <ArrowLeft size={16} /> Kembali ke Nakama
-        </a>
+        </Link>
 
         <section className="mt-10 rounded-lg border border-border bg-surface p-6 sm:p-8">
           <div className="mb-8">
