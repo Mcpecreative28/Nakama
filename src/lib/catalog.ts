@@ -71,3 +71,17 @@ export async function getPopularAnime(): Promise<AnimeTitle[]> {
 export async function getCurrentSeasonAnime(): Promise<AnimeTitle[]> {
   return fetchJikan("seasons/now?limit=12");
 }
+
+export async function getAnimeById(id: number): Promise<AnimeTitle | null> {
+  try {
+    const response = await fetch(`https://api.jikan.moe/v4/anime/${id}/full`, {
+      headers: { Accept: "application/json" },
+      next: { revalidate: 3600 }
+    });
+    if (!response.ok) return null;
+    const payload = (await response.json()) as { data?: JikanAnime };
+    return payload.data ? normalizeAnime(payload.data) : null;
+  } catch {
+    return null;
+  }
+}
