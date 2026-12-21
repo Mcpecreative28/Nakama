@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, BookOpen, Play, Search } from "lucide-react";
 
 const navigation = [
@@ -12,9 +13,9 @@ export default function HomePage() {
     <main className="min-h-screen">
       <header className="border-b border-border">
         <div className="container-nakama flex h-[68px] items-center justify-between gap-5">
-          <a href="/" className="flex items-center gap-2" aria-label="Nakama home">
+          <Link href="/" className="flex items-center gap-2" aria-label="Nakama home">
             <span className="text-2xl font-black tracking-[-0.09em]">NAKAMA</span><span className="mt-1 size-1.5 rounded-full bg-accent" />
-          </a>
+          </Link>
           <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
             {navigation.map((item) => <a key={item.label} href={item.href} className="text-sm text-muted transition-colors hover:text-foreground">{item.label}</a>)}
           </nav>
