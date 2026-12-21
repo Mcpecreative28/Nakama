@@ -1,0 +1,40 @@
+name: Generate Drizzle migrations
+
+on:
+  push:
+    branches: [chore/generate-db-migrations]
+    paths:
+      - "src/db/schema.ts"
+      - "drizzle.config.ts"
+      - "package.json"
+      - ".github/workflows/generate-migrations.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATABASE_URL_UNPOOLED: postgresql://ci:ci@localhost:5432/nakama?sslmode=disable
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Generate SQL migrations
+        run: npx drizzle-kit generate
+      - name: Upload migration files
+        uses: actions/upload-artifact@v4
+        with:
+          name: nakama-drizzle-migrations
+          path: src/db/migrations/
+          if-no-files-found: error
+          retention-days: 7
