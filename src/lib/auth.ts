@@ -1,4 +1,4 @@
-import NextAuth, { type DefaultSession } from "next-auth";
+import NextAuth from "next-auth";
 import type { Provider } from "next-auth/providers";
 import Google from "next-auth/providers/google";
 import GitHub from "next-auth/providers/github";
@@ -51,8 +51,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         .limit(1);
 
       if (!account || account.isBanned || account.deletedAt) {
-        await db.delete(sessions).where(eq(sessions.sessionToken, user.id));
-        return { ...session, user: undefined };
+        await db.delete(sessions).where(eq(sessions.userId, user.id));
+        return { ...session, expires: new Date(0).toISOString() };
       }
 
       session.user.id = user.id;
@@ -61,12 +61,3 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }
   }
 });
-
-declare module "next-auth" {
-  interface Session {
-    user: {
-      id: string;
-      role: "user" | "moderator" | "admin";
-    } & DefaultSession["user"];
-  }
-}
